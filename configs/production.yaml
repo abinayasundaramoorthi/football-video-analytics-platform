@@ -1,0 +1,30 @@
+# =============================================================================
+# PRODUCTION ENVIRONMENT OVERRIDES
+# =============================================================================
+# Only keys that differ from base.yaml need to be declared here. Secrets and
+# deployment-specific values (ports, hosts, API keys) should still be supplied
+# via environment variables (.env) rather than committed here.
+# =============================================================================
+
+environment: "production"
+
+logging:
+  level: "INFO"
+  diagnose: false
+  serialize: true
+
+api:
+  reload: false
+  workers: 4
+  cors:
+    allow_origins:
+      - "https://app.football-tactical-intelligence.example.com"
+    allow_credentials: true
+
+detection:
+  device: "cuda"
+
+feature_flags:
+  enable_gpu: true
+  enable_debug_overlays: false
+  enable_experimental_models: false

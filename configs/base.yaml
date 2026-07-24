@@ -1,0 +1,127 @@
+# =============================================================================
+# BASE CONFIGURATION
+# =============================================================================
+# This file holds default values shared by every environment. Environment
+# specific files (development.yaml / production.yaml) override only the keys
+# that differ. Never hardcode these values in Python — always read them
+# through `src.config.settings.get_settings()`.
+# =============================================================================
+
+project:
+  name: "Football Tactical Intelligence Platform"
+  version: "0.1.0"
+  description: "Production-grade AI football tactical intelligence platform."
+
+environment: "development"
+
+paths:
+  root_dir: "."
+  data_dir: "data"
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  sample_data_dir: "data/sample"
+  models_dir: "models"
+  weights_dir: "models/weights"
+  outputs_dir: "outputs"
+  reports_dir: "outputs/reports"
+  logs_dir: "logs"
+  assets_dir: "assets"
+  videos_dir: "assets/videos"
+
+logging:
+  level: "INFO"
+  console_enabled: true
+  file_enabled: true
+  file_name: "app.log"
+  error_file_name: "error.log"
+  rotation: "10 MB"
+  retention: "14 days"
+  compression: "zip"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss.SSS}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+  backtrace: true
+  diagnose: false
+  serialize: false
+
+api:
+  title: "Football Tactical Intelligence API"
+  description: "REST API powering the Football Tactical Intelligence Platform."
+  version: "0.1.0"
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  workers: 1
+  prefix: "/api/v1"
+  docs_url: "/docs"
+  redoc_url: "/redoc"
+  openapi_url: "/openapi.json"
+  cors:
+    allow_origins:
+      - "*"
+    allow_credentials: true
+    allow_methods:
+      - "*"
+    allow_headers:
+      - "*"
+  request_logging_enabled: true
+
+dashboard:
+  title: "Football Tactical Intelligence Dashboard"
+  page_icon: ":soccer:"
+  layout: "wide"
+  initial_sidebar_state: "expanded"
+  host: "0.0.0.0"
+  port: 8501
+  theme: "dark"
+
+video:
+  default_fps: 30
+  max_resolution_width: 1920
+  max_resolution_height: 1080
+  supported_formats:
+    - ".mp4"
+    - ".avi"
+    - ".mov"
+    - ".mkv"
+  frame_buffer_size: 128
+
+detection:
+  model_name: "yolov8n.pt"
+  confidence_threshold: 0.35
+  iou_threshold: 0.45
+  device: "cpu"
+  max_detections: 300
+  classes:
+    - "player"
+    - "goalkeeper"
+    - "referee"
+    - "ball"
+
+tracking:
+  algorithm: "bytetrack"
+  track_thresh: 0.25
+  track_buffer: 30
+  match_thresh: 0.8
+  frame_rate: 30
+  min_box_area: 10
+
+homography:
+  pitch_length_m: 105.0
+  pitch_width_m: 68.0
+  keypoint_confidence_threshold: 0.5
+  calibration_method: "manual"
+
+formation:
+  update_interval_frames: 150
+  clustering_method: "kmeans"
+  num_lines: 4
+  smoothing_window: 5
+
+analytics:
+  possession_window_seconds: 5
+  speed_smoothing_window: 3
+  heatmap_grid_size: 50
+
+feature_flags:
+  enable_gpu: false
+  enable_experimental_models: false
+  enable_debug_overlays: false

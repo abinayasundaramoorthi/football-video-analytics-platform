@@ -1,0 +1,26 @@
+# =============================================================================
+# TESTING ENVIRONMENT OVERRIDES
+# =============================================================================
+# Used automatically when ENVIRONMENT=testing (set by tests/conftest.py).
+# Keeps test runs fast, deterministic, and free of external side effects.
+# =============================================================================
+
+environment: "testing"
+
+logging:
+  level: "WARNING"
+  console_enabled: false
+  file_enabled: false
+
+api:
+  reload: false
+  request_logging_enabled: false
+
+detection:
+  device: "cpu"
+  model_name: "yolov8n.pt"
+
+feature_flags:
+  enable_gpu: false
+  enable_debug_overlays: false
+  enable_experimental_models: false
