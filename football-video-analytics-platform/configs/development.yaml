@@ -1,0 +1,26 @@
+# =============================================================================
+# DEVELOPMENT ENVIRONMENT OVERRIDES
+# =============================================================================
+# Only keys that differ from base.yaml need to be declared here. The config
+# loader performs a deep-merge of base.yaml <- development.yaml.
+# =============================================================================
+
+environment: "development"
+
+logging:
+  level: "DEBUG"
+  diagnose: true
+
+api:
+  reload: true
+  request_logging_enabled: true
+  cors:
+    allow_origins:
+      - "*"
+
+detection:
+  device: "cpu"
+
+feature_flags:
+  enable_debug_overlays: true
+  enable_experimental_models: true
