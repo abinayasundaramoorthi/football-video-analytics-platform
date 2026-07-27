@@ -1,0 +1,171 @@
+# =============================================================================
+# BASE CONFIGURATION
+# =============================================================================
+# This file holds default values shared by every environment. Environment
+# specific files (development.yaml / production.yaml) override only the keys
+# that differ. Never hardcode these values in Python — always read them
+# through `src.config.settings.get_settings()`.
+# =============================================================================
+
+project:
+  name: "Football Video Analytics Platform"
+  version: "0.1.0"
+  description: "Production-grade AI football tactical intelligence platform."
+
+environment: "development"
+
+paths:
+  root_dir: "."
+  data_dir: "data"
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  sample_data_dir: "data/sample"
+  models_dir: "models"
+  weights_dir: "models/weights"
+  outputs_dir: "outputs"
+  reports_dir: "outputs/reports"
+  logs_dir: "logs"
+  assets_dir: "assets"
+  videos_dir: "assets/videos"
+
+logging:
+  level: "INFO"
+  console_enabled: true
+  file_enabled: true
+  file_name: "app.log"
+  error_file_name: "error.log"
+  rotation: "10 MB"
+  retention: "14 days"
+  compression: "zip"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss.SSS}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+  backtrace: true
+  diagnose: false
+  serialize: false
+
+api:
+  title: "Football Video Analytics API"
+  description: "REST API powering the Football Video Analytics Platform."
+  version: "0.1.0"
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  workers: 1
+  prefix: "/api/v1"
+  docs_url: "/docs"
+  redoc_url: "/redoc"
+  openapi_url: "/openapi.json"
+  cors:
+    allow_origins:
+      - "*"
+    allow_credentials: true
+    allow_methods:
+      - "*"
+    allow_headers:
+      - "*"
+  request_logging_enabled: true
+
+dashboard:
+  title: "Football Video Analytics Dashboard"
+  page_icon: ":soccer:"
+  layout: "wide"
+  initial_sidebar_state: "expanded"
+  host: "0.0.0.0"
+  port: 8501
+  theme: "dark"
+
+video:
+  default_fps: 30
+  max_resolution_width: 1920
+  max_resolution_height: 1080
+  supported_formats:
+    - ".mp4"
+    - ".avi"
+    - ".mov"
+    - ".mkv"
+  frame_buffer_size: 128
+
+detection:
+  # Model variant: one of yolov8n, yolov8s, yolov8m, yolov8l, yolov8x.
+  # Used to resolve a default weights filename when `weights_path` is null.
+  model_variant: "yolov8n"
+  # Explicit weights file. May be:
+  #   - null                              -> resolved from model_variant + weights_dir
+  #   - a filename relative to weights_dir (e.g. "football-players-v1.pt")
+  #   - an absolute path to custom/fine-tuned weights
+  #   - a bare Ultralytics model name (e.g. "yolov8n.pt") for auto-download
+  weights_path: null
+  model_name: "yolov8n.pt"
+  confidence_threshold: 0.35
+  iou_threshold: 0.45
+  device: "auto"
+  image_size: 640
+  batch_size: 8
+  half_precision: false
+  max_detections: 300
+  frame_skip: 0
+  classes:
+    - "player"
+    - "goalkeeper"
+    - "referee"
+    - "ball"
+  # Maps a raw model class name (as produced by the loaded weights) to one
+  # of the platform's canonical detection classes. Left empty, the detector
+  # falls back to case-insensitive name matching against DetectionClass,
+  # defaulting unmatched classes to "unknown".
+  class_mapping: {}
+
+output:
+  base_dir: "outputs"
+  annotated_video_dir: "outputs/videos"
+  annotated_image_dir: "outputs/images"
+  json_dir: "outputs/predictions/json"
+  csv_dir: "outputs/predictions/csv"
+  save_json: true
+  save_csv: true
+  save_annotated_video: true
+  save_annotated_image: true
+  video_codec: "mp4v"
+
+drawing:
+  box_thickness: 2
+  font_scale: 0.5
+  font_thickness: 1
+  show_confidence: true
+  show_hud: true
+  ball_highlight_radius: 14
+  colors:
+    player: [255, 191, 0]
+    goalkeeper: [0, 215, 255]
+    referee: [0, 0, 255]
+    ball: [0, 255, 0]
+    unknown: [200, 200, 200]
+
+tracking:
+  algorithm: "bytetrack"
+  track_thresh: 0.25
+  track_buffer: 30
+  match_thresh: 0.8
+  frame_rate: 30
+  min_box_area: 10
+
+homography:
+  pitch_length_m: 105.0
+  pitch_width_m: 68.0
+  keypoint_confidence_threshold: 0.5
+  calibration_method: "manual"
+
+formation:
+  update_interval_frames: 150
+  clustering_method: "kmeans"
+  num_lines: 4
+  smoothing_window: 5
+
+analytics:
+  possession_window_seconds: 5
+  speed_smoothing_window: 3
+  heatmap_grid_size: 50
+
+feature_flags:
+  enable_gpu: false
+  enable_experimental_models: false
+  enable_debug_overlays: false

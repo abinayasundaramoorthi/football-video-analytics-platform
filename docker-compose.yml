@@ -1,0 +1,66 @@
+# =============================================================================
+# Football Video Analytics Platform - Docker Compose
+# =============================================================================
+# Runs the FastAPI service and the Streamlit dashboard as two containers
+# built from the same image, sharing configuration via environment
+# variables and a common data volume.
+# =============================================================================
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: football-video-analytics-platform:latest
+    container_name: ftip-api
+    command: ["python", "scripts/run_api.py"]
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      ENVIRONMENT: "${ENVIRONMENT:-production}"
+      CONFIG_DIR: "configs"
+      FTIP_API__HOST: "0.0.0.0"
+      FTIP_API__PORT: "8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: football-video-analytics-platform:latest
+    container_name: ftip-dashboard
+    command: ["python", "scripts/run_dashboard.py"]
+    ports:
+      - "${DASHBOARD_PORT:-8501}:8501"
+    environment:
+      ENVIRONMENT: "${ENVIRONMENT:-production}"
+      CONFIG_DIR: "configs"
+      FTIP_DASHBOARD__HOST: "0.0.0.0"
+      FTIP_DASHBOARD__PORT: "8501"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+    depends_on:
+      - api
+    restart: unless-stopped
+
+networks:
+  default:
+    name: football-video-analytics-platform-network
