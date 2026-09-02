@@ -7,8 +7,6 @@ single frame with a class label and confidence score.
 
 from __future__ import annotations
 
-from typing import Optional
-
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -74,8 +72,8 @@ class Detection(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    detection_id: Optional[int] = Field(default=None, ge=0)
-    class_id: Optional[int] = Field(default=None, ge=0)
+    detection_id: int | None = Field(default=None, ge=0)
+    class_id: int | None = Field(default=None, ge=0)
     class_name: str
     confidence: float = Field(ge=0.0, le=1.0)
     bounding_box: BoundingBox

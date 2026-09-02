@@ -20,7 +20,7 @@ to avoid circular imports. Logging is performed lazily using stdlib
 from __future__ import annotations
 
 import logging
-from typing import Any, Dict, Optional
+from typing import Any
 
 _fallback_logger = logging.getLogger(__name__)
 
@@ -42,7 +42,7 @@ class FootballTacticalIntelligenceError(Exception):
         self,
         message: str,
         *,
-        details: Optional[Dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
         log: bool = True,
     ) -> None:
         """Initialize the exception and optionally log it immediately.
@@ -55,7 +55,7 @@ class FootballTacticalIntelligenceError(Exception):
         """
         super().__init__(message)
         self.message = message
-        self.details: Dict[str, Any] = details or {}
+        self.details: dict[str, Any] = details or {}
 
         if log:
             self._log_error()
@@ -78,7 +78,7 @@ class FootballTacticalIntelligenceError(Exception):
                 "%s: %s | details=%s", self.__class__.__name__, self.message, self.details
             )
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize the exception into an API-friendly dictionary.
 
         Returns:

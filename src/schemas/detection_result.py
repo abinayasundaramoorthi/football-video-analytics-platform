@@ -10,7 +10,6 @@ and returned by the API.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
@@ -44,7 +43,7 @@ class FrameDetectionResult(BaseModel):
     image_height: int = Field(gt=0)
     model_name: str
     inference_time_ms: float = Field(ge=0.0)
-    detections: List[Detection] = Field(default_factory=list)
+    detections: list[Detection] = Field(default_factory=list)
 
     @computed_field  # type: ignore[misc]
     @property
@@ -89,7 +88,7 @@ class VideoDetectionResult(BaseModel):
     fps: float = Field(gt=0)
     duration_seconds: float = Field(ge=0.0)
     processing_time_seconds: float = Field(ge=0.0)
-    frame_results: List[FrameDetectionResult] = Field(default_factory=list)
+    frame_results: list[FrameDetectionResult] = Field(default_factory=list)
     annotated_video_path: Path | None = None
     json_export_path: Path | None = None
     csv_export_path: Path | None = None

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Dict, List
-
 from pydantic import BaseModel, Field
 
 from src.utils.constants import TeamSide
@@ -51,8 +49,8 @@ class MatchAnalytics(BaseModel):
     """
 
     possession: PossessionStats
-    player_speed_stats: Dict[int, PlayerSpeedStats] = Field(default_factory=dict)
-    team_heatmap_grid: Dict[TeamSide, List[List[int]]] = Field(default_factory=dict)
+    player_speed_stats: dict[int, PlayerSpeedStats] = Field(default_factory=dict)
+    team_heatmap_grid: dict[TeamSide, list[list[int]]] = Field(default_factory=dict)
 
 
 __all__ = ["PossessionStats", "PlayerSpeedStats", "MatchAnalytics"]

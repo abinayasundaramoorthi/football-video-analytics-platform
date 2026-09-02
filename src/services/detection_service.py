@@ -12,7 +12,6 @@ on top of it.
 from __future__ import annotations
 
 import time
-from typing import List
 
 import numpy as np
 
@@ -93,11 +92,11 @@ class DetectionService:
 
     def detect_frame_batch(
         self,
-        frames: List[np.ndarray],
-        frame_numbers: List[int],
-        timestamps_seconds: List[float],
+        frames: list[np.ndarray],
+        frame_numbers: list[int],
+        timestamps_seconds: list[float],
         fps: float,
-    ) -> List[FrameDetectionResult]:
+    ) -> list[FrameDetectionResult]:
         """Run detection on a batch of frames and package structured results.
 
         Args:
@@ -127,7 +126,7 @@ class DetectionService:
         total_inference_time_ms = (time.perf_counter() - start_time) * 1000
         per_frame_inference_ms = total_inference_time_ms / len(frames)
 
-        results: List[FrameDetectionResult] = []
+        results: list[FrameDetectionResult] = []
         for frame, frame_number, timestamp, detections in zip(
             frames, frame_numbers, timestamps_seconds, batch_detections
         ):
